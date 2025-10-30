@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="موسسه مشاوره تحصیلی کاویان - فنون تست‌زنی، یادگیری مفهومی، مشاوره حرفه‌ای و موفقیت تضمینی">
+  <meta name="keywords" content="مشاوره تحصیلی, فنون تست زنی, یادگیری مفهومی, موفقیت کنکور, کاویان">
+  <title>موسسه مشاوره تحصیلی کاویان</title>
+  <!-- Open Graph -->
+  <meta property="og:title" content="موسسه مشاوره تحصیلی کاویان - موفقیت تضمینی">
+  <meta property="og:description" content="فنون تست‌زنی، یادگیری مفهومی، مشاوره حرفه‌ای و موفقیت تضمینی">
+  <meta property="og:image" content="https://kavian.institute/og-image.jpg">
+  <meta property="og:url" content="https://kavian.institute">
+  <meta property="og:type" content="website">
+  <!-- Font Awesome + Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Vazirmatn',Arial,sans-serif;background:#f9fafb;color:#1f2937;line-height:1.7;overflow-x:hidden}
+    /* هدر */
+    header{
+      background:#dc2626;color:#fff;padding:25px 15px;text-align:center;
+      box-shadow:0 10px 30px rgba(220,38,38,.4);
+    }
+    header h1{
+      font-size:clamp(32px,7vw,48px);margin:12px 0;font-weight:900;
+      background:linear-gradient(45deg,#fff,#fbbf24);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      text-shadow:0 3px 10px rgba(0,0,0,.3);
+    }
+    header p{font-size:clamp(17px,4.5vw,21px);margin:7px 0;font-weight:600;}
+    /* ناوبری */
+    nav{
+      background:#b91c1c;padding:16px 15px;box-shadow:0 5px 18px rgba(185,28,28,.25);
+      display:flex;justify-content:center;flex-wrap:wrap;gap:18px;align-items:center;
+    }
+    nav a{
+      color:#fff;text-decoration:none;font-size:clamp(16px,3.2vw,19px);
+      padding:12px 20px;border-radius:14px;font-weight:700;transition:all .3s;
+      display:flex;align-items:center;gap:9px;
+    }
+    nav a:hover{
+      background:#fff;color:#dc2626;transform:translateY(-3px);
+      box-shadow:0 8px 22px rgba(0,0,0,.22);
+    }
+    /* ---- منوی کشویی مشاوران ---- */
+    .consultants-dropdown{
+      position:relative;display:inline-block;margin-left:18px;
+    }
+    .dropdown-toggle{
+      background:#991b1b;color:#fff;border:none;padding:12px 20px;border-radius:14px;
+      font-size:clamp(16px,3.2vw,19px);font-weight:700;cursor:pointer;
+      display:flex;align-items:center;gap:9px;transition:all .3s;font-family:inherit;
+    }
+    .dropdown-toggle:hover{
+      background:#dc2626;transform:translateY(-2px);
+      box-shadow:0 6px 18px rgba(220,38,38,.3);
+    }
+    .dropdown-icon{font-size:0.8em;transition:transform .3s;}
+    .dropdown-toggle[aria-expanded="true"] .dropdown-icon{transform:rotate(180deg);}
+    .dropdown-menu{
+      position:absolute;top:100%;right:0;background:#fff;min-width:360px;
+      border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.18);overflow:hidden;
+      opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .3s ease;
+      z-index:1000;border:1px solid #fee2e2;margin-top:8px;
+    }
+    .consultants-dropdown.active .dropdown-menu{
+      opacity:1;visibility:visible;transform:translateY(0);
+    }
+    .consultant-item{
+      padding:20px 26px;border-bottom:1px solid #f3f4f6;transition:all .3s;
+      text-align:right;font-size:18px;line-height:1.8;
+    }
+    .consultant-item:hover{
+      background:linear-gradient(135deg,#fffbeb,#fef3c7);padding-right:32px;
+      transform:translateX(-6px);box-shadow:0 8px 25px rgba(0,0,0,.08);
+    }
+    .consultant-item strong{
+      color:#b91c1c;font-weight:900;font-size:22px;display:block;
+      background:linear-gradient(45deg,#dc2626,#f59e0b);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:8px;
+    }
+    .consultant-item .desc{
+      color:#4b5563;font-size:16px;line-height:1.7;margin-top:6px;
+    }
+    .consultant-item:last-child{border-bottom:none;}
+    @media(max-width:768px){
+      .consultants-dropdown{margin:8px auto;display:block;}
+      .dropdown-toggle{width:100%;max-width:360px;margin:0 auto;justify-content:center;}
+      .dropdown-menu{right:50%;transform:translateX(50%) translateY(-10px);min-width:300px;}
+      .consultants-dropdown.active .dropdown-menu{
+        transform:translateX(50%) translateY(0);
+      }
+    }
+    /* هیرو */
+    .hero{text-align:center;padding:80px 25px;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);}
+    .hero h1{font-size:clamp(36px,8vw,52px);color:#b91c1c;margin-bottom:22px;font-weight:900;}
+    .hero p{font-size:clamp(19px,5vw,24px);color:#7c2d12;margin-bottom:40px;max-width:950px;margin-left:auto;margin-right:auto;}
+    .btn-group{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:40px 0;}
+    .btn{
+      padding:18px 32px;text-decoration:none;border-radius:16px;
+      font-size:clamp(17px,4vw,20px);font-weight:800;display:inline-flex;
+      align-items:center;gap:12px;transition:all .3s;box-shadow:0 6px 20px rgba(0,0,0,.18);
+      min-width:180px;justify-content:center;
+    }
+    .btn i{font-size:1.5em}
+    .btn-call{background:linear-gradient(45deg,#fbbf24,#f59e0b);color:#b91c1c}
+    .btn-call:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(251,191,36,.55)}
+    .btn-whatsapp{background:#25d366;color:#fff}
+    .btn-whatsapp:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(37,211,102,.55)}
+    .btn-form{background:linear-gradient(45deg,#7c3aed,#6d28d9);color:#fff}
+    .btn-form:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(124,58,237,.55)}
+    .container{max-width:1200px;margin:0 auto;padding:0 25px}
+    .section{padding:90px 0}
+    .section h2{
+      font-size:clamp(32px,7vw,44px);color:#b91c1c;margin-bottom:40px;text-align:center;
+      font-weight:800;position:relative;
+    }
+    .section h2::after{
+      content:'';width:100px;height:6px;background:linear-gradient(90deg,#fbbf24,#f59e0b);
+      display:block;margin:20px auto 0;border-radius:4px;
+    }
+    /* درباره ما */
+    #about{background:linear-gradient(135deg,#fefce8 0%,#fef3c7 100%);}
+    .about-content{max-width:900px;margin:0 auto;font-size:clamp(18px,4.5vw,21px);line-height:2;color:#4b5563;text-align:right;}
+    .about-content p{margin-bottom:25px;padding:20px;background:#fff;border-radius:18px;
+      box-shadow:0 8px 25px rgba(0,0,0,.08);border-right:6px solid #fbbf24;}
+    .about-content strong{color:#b91c1c;font-weight:800;}
+    /* موفقیت‌ها */
+    .success-stories{background:#fff;}
+    .students-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;max-width:1200px;margin:0 auto;}
+    .student{background:#fefce8;padding:30px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);
+      transition:all .3s;border:1px solid #fde68a;text-align:right;}
+    .student:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.12);}
+    .student h3{color:#b91c1c;font-size:23px;margin-bottom:14px;font-weight:700;}
+    .student p{color:#6b7280;font-size:17px;line-height:1.8;}
+    /* کسب درآمد */
+    #income{background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);}
+    .income-content{max-width:900px;margin:0 auto;text-align:center;font-size:clamp(18px,4.5vw,21px);line-height:2;color:#166534;}
+    .income-content p{margin-bottom:25px;padding:22px;background:#fff;border-radius:18px;
+      box-shadow:0 8px 25px rgba(0,0,0,.08);border-left:6px solid #22c55e;font-weight:500;}
+    .income-content strong{color:#15803d;font-weight:900;font-size:1.1em;}
+    .highlight-box{
+      background:linear-gradient(45deg,#22c55e,#16a34a);color:#fff;padding:25px;border-radius:18px;
+      margin:30px 0;font-size:22px;font-weight:900;box-shadow:0 10px 30px rgba(34,197,94,.3);
+    }
+    /* فرم تماس */
+    #contact .contact-form{
+      max-width:650px;margin:50px auto;background:#fff;padding:45px;border-radius:25px;
+      box-shadow:0 25px 60px rgba(0,0,0,.15);border:3px solid #fee2e2;
+      opacity:0;transform:translateY(20px);animation:fadeInUp .8s ease-out forwards;
+    }
+    @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+    #contact input,#contact textarea,#contact select{
+      width:100%;padding:18px;margin:14px 0;border:2px solid #fee2e2;border-radius:16px;
+      font-size:18px;font-family:inherit;transition:all .3s;
+    }
+    #contact input:focus,#contact textarea:focus,#contact select:focus{
+      outline:none;border-color:#fbbf24;box-shadow:0 0 0 5px rgba(251,191,36,.25);
+    }
+    #contact .required::after{content:" *";color:#dc2626;font-weight:900;}
+    #contact button{
+      width:100%;padding:20px;margin-top:25px;background:linear-gradient(45deg,#fbbf24,#f59e0b);
+      color:#b91c1c;border:none;border-radius:16px;font-size:21px;font-weight:900;cursor:pointer;
+      transition:all .3s;display:flex;align-items:center;justify-content:center;gap:14px;
+    }
+    #contact button:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(251,191,36,.5);}
+    footer{
+      background:linear-gradient(135deg,#1f2937,#111827);color:#e5e7eb;text-align:center;
+      padding:35px 20px;font-size:16px;
+    }
+    footer p{margin:10px 0}
+    .management{font-weight:800;color:#fbbf24;font-size:18px;}
+    .counter{text-align:center;margin:50px 0;font-size:30px;font-weight:900;color:#b91c1c;}
+    .counter span{color:#fbbf24;font-size:1.2em;}
+    @media(max-width:768px){
+      .btn-group{flex-direction:column;align-items:center}
+      .btn{width:100%;max-width:360px}
+      .students-grid{grid-template-columns:1fr}
+    }
+    html{scroll-behavior:smooth}
+
+    /* آیکون چشمک‌زن در گوشه بالا-راست */
+    .floating-menu-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: rgba(220, 38, 38, 0.9);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 9999;
+      box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+      transition: all 0.3s;
+      animation: pulseColor 4.5s infinite;
+    }
+    .floating-menu-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 30px rgba(220, 38, 38, 0.6);
+    }
+    @keyframes pulseColor {
+      0%, 100% { background: #dc2626; color: white; }
+      33% { background: #fbbf24; color: #b91c1c; }
+      66% { background: white; color: #dc2626; }
+    }
+
+    /* پنل کشویی */
+    .floating-menu-panel {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+      z-index: 9998;
+      transition: right 0.4s ease;
+      overflow-y: auto;
+      font-family: 'Vazirmatn', sans-serif;
+      border-left: 5px solid #fbbf24;
+    }
+    .floating-menu-panel.open {
+      right: 0;
+    }
+    .panel-header {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .close-panel {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    .panel-tabs {
+      display: flex;
+      background: #f3f4f6;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .tab-btn {
+      padding: 14px 12px;
+      background: none;
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      color: #4b5563;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: max-content;
+      flex: 1;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #fbbf24;
+      color: #b91c1c;
+    }
+    .panel-content {
+      padding: 20px;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .resource-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #fefce8;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      border-right: 4px solid #fbbf24;
+      transition: all 0.3s;
+    }
+    .resource-item:hover {
+      background: #fffbeb;
+      transform: translateX(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    .resource-item i {
+      font-size: 22px;
+      color: #dc2626;
+    }
+    .resource-item a {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .resource-item a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 480px) {
+      .floating-menu-toggle { width: 45px; height: 45px; font-size: 20px; top: 15px; right: 15px; }
+      .floating-menu-panel { width: 100%; }
+      .tab-btn { font-size: 14px; padding: 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>موسسه مشاوره تحصیلی کاویان</h1>
+    <p>تماس: 09164145435</p>
+    <p>همراه شما در مسیر موفقیت و یادگیری هوشمند</p>
+  </header>
+
+  <!-- Navigation + Dropdown مشاوران -->
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#about">درباره ما</a>
+    <a href="#success">موفقیت‌ها</a>
+    <a href="#income">کسب درآمد</a>
+    <a href="#contact">تماس</a>
+    <div class="consultants-dropdown" dir="rtl">
+      <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+        لیست مشاوران
+        <i class="dropdown-icon"></i>
+      </button>
+      <div class="dropdown-menu">
+        <div class="consultant-item">
+          <strong>جاوید نوروزی</strong>
+          <span class="desc">مدیر موسسه کاویان، معمار برنامه‌های شخصی‌سازی‌شده و استراتژیست رتبه‌های برتر — خالق بیش از ۵۰۰ دانش‌آموز موفق</span>
+        </div>
+        <div class="consultant-item">
+          <strong>مجاهد نوروزی</strong>
+          <span class="desc">متخصص یادگیری مفهومی، با مهارت تبدیل مطالب پیچیده به مفاهیم ساده و ماندگار برای درک عمیق</span>
+        </div>
+        <div class="consultant-item">
+          <strong>فرشاد رحمانی</strong>
+          <span class="desc">متخصص فنون تست‌زنی، با تکنیک‌های سریع و هوشمند برای کسب حداکثر امتیاز در کمترین زمان</span>
+        </div>
+        <div class="consultant-item">
+          <strong>محمد مهراب‌مهر</strong>
+          <span class="desc">مشاور روانشناسی تحصیلی، تبدیل استرس به قدرت و تمرکز به سلاح با جلسات انگیزشی</span>
+        </div>
+        <div class="consultant-item">
+          <strong>هادی صادقی</strong>
+          <span class="desc">مشاور تفکر منطقی و حل مسئله، تقویت تحلیل و حل عمیق مسائل برای دانش‌آموزان</span>
+        </div>
+        <div class="consultant-item">
+          <strong>سعید پایش</strong>
+          <span class="desc">متخصص تحلیل عملکرد، ارائه برنامه‌های اصلاحی هوشمند برای پیشرفت مداوم</span>
+        </div>
+        <div class="consultant-item">
+          <strong>حامد ره‌انجام</strong>
+          <span class="desc">مشاور برنامه‌ریزی فشرده، هدایت به تسلط کامل با استراتژی‌های کوتاه‌مدت و بلندمدت</span>
+        </div>
+        <div class="consultant-item">
+          <strong>هانیه محمدی</strong>
+          <span class="desc">مشاور انگیزشی دختران، ایجاد اعتمادبه‌نفس و اراده آهنین برای عبور از هر مانع</span>
+        </div>
+        <div class="consultant-item">
+          <strong>ارمیتا نوروزی</strong>
+          <span class="desc">هماهنگ‌کننده گروه‌های مطالعاتی، مدیریت جلسات پویا برای رشد جمعی و رقابتی</span>
+        </div>
+        <div class="consultant-item">
+          <strong>سرینا موسوی</strong>
+          <span class="desc">مشاور خلاقیت در یادگیری، تبدیل مطالعه به تجربه‌ای لذت‌بخش و ماندگار</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- منوی کشویی هوشمند با آیکون چشمک‌زن -->
+  <div class="floating-menu-toggle" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <div class="floating-menu-panel" id="menuPanel">
+    <div class="panel-header">
+      <h3>منابع رایگان کاویان</h3>
+      <button class="close-panel" id="closePanel">×</button>
+    </div>
+    <div class="panel-tabs">
+      <button class="tab-btn active" data-tab="videos">ویدیوها</button>
+      <button class="tab-btn" data-tab="images">تصاویر</button>
+      <button class="tab-btn" data-tab="docs">اسناد</button>
+      <button class="tab-btn" data-tab="konkur">حل کنکور</button>
+      <button class="tab-btn" data-tab="emtehan">سوالات امتحان</button>
+    </div>
+    <div class="panel-content">
+      <!-- تب ویدیوها -->
+      <div class="tab-content active" id="videos">
+        <div class="resource-item">
+          <i class="fab fa-youtube"></i>
+          <div>
+            <strong>فنون تست‌زنی ریاضی</strong>
+            <a href="https://youtube.com/example" target="_blank">تماشا در یوتیوب</a>
+          </div>
+        </div>
+        <div class="resource-item">
+          <i class="fab fa-youtube"></i>
+          <div>
+            <strong>یادگیری مفهومی زیست</strong>
+            <a href="https://aparat.com/example" target="_blank">تماشا در آپارات</a>
+          </div>
+        </div>
+      </div>
+      <!-- تب تصاویر -->
+      <div class="tab-content" id="images">
+        <div class="resource-item">
+          <i class="fas fa-image"></i>
+          <div>
+            <strong>جدول تناوبی خلاصه</strong>
+            <a href="images/table.jpg" target="_blank">دانلود تصویر</a>
+          </div>
+        </div>
+      </div>
+      <!-- تب اسناد -->
+      <div class="tab-content" id="docs">
+        <div class="resource-item">
+          <i class="fas fa-file-pdf"></i>
+          <div>
+            <strong>جزوه جمع‌بندی فیزیک</strong>
+            <a href="docs/physic.pdf" download>دانلود PDF</a>
+          </div>
+        </div>
+      </div>
+      <!-- تب حل کنکور -->
+      <div class="tab-content" id="konkur">
+        <div class="resource-item">
+          <i class="fas fa-graduation-cap"></i>
+          <div>
+            <strong>کنکور ۱۴۰۳ - ریاضی (حل تشریحی)</strong>
+            <a href="konkur/1403-riazi.pdf" download>دانلود</a>
+          </div>
+        </div>
+      </div>
+      <!-- تب سوالات امتحانی -->
+      <div class="tab-content" id="emtehan">
+        <div class="resource-item">
+          <i class="fas fa-clipboard-list"></i>
+          <div>
+            <strong>امتحان نهایی دوازدهم - شیمی</strong>
+            <a href="emtehan/shimi.pdf" download>دانلود سوال + پاسخ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>با کاویان، هوشمندانه موفق شوید!</h1>
+      <p>موسسه مشاوره تحصیلی کاویان همراه شماست — با فنون تست‌زنی پیشرفته، یادگیری مفهومی، مشاوره حرفه‌ای و آموزش‌های رایگان</p>
+      <div class="btn-group">
+        <a href="tel:09164145435" class="btn btn-call">تماس فوری</a>
+        <a href="https://wa.me/989164145435?text=سلام%20موسسه%20کاویان" target="_blank" class="btn btn-whatsapp">واتساپ</a>
+        <a href="#contact" class="btn btn-form" onclick="scrollToContact()">ثبت نام</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- درباره ما -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>درباره موسسه مشاوره تحصیلی کاویان</h2>
+      <div class="about-content">
+        <p><strong>موسسه مشاوره تحصیلی کاویان</strong> همراه دانش‌آموزان در مسیر موفقیت است. ما با افتخار ارائه‌دهنده <strong>پکیج‌های آموزشی جامع و حرفه‌ای</strong> هستیم که شامل درس‌نامه‌های مفهومی، تمرین‌های هدفمند و آزمون‌های شبیه‌سازی‌شده می‌باشد.</p>
+        <p>در کاویان، <strong>فنون تست‌زنی پیشرفته</strong> را به شما آموزش می‌دهیم — از تکنیک‌های مدیریت زمان تا استراتژی‌های پاسخگویی هوشمند. همچنین <strong>آموزش‌های رایگان هفتگی</strong> و وبینارهای تخصصی در اختیار شما قرار می‌گیرد.</p>
+        <p><strong>جلسات مشاوره فردی</strong>، <strong>برنامه‌ریزی شخصی‌سازی‌شده</strong>، <strong>پشتیبانی ۲۴ ساعته</strong> از امکانات کاویان است. ما یک خانواده آموزشی هستیم!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- موفقیت‌ها -->
+  <section id="success" class="section success-stories">
+    <div class="container">
+      <div class="counter">بیش از <span>۵۰۰</span> دانش‌آموز موفق تا امروز!</div>
+      <h2>داستان موفقیت دانش‌آموزان ما</h2>
+      <div class="students-grid">
+        <div class="student"><h3>علی محمدی</h3><p>«با برنامه‌ریزی کاویان، اعتمادبه‌نفسم چند برابر شد و بهترین نتیجه رو گرفتم!»</p></div>
+        <div class="student"><h3>سارا احمدی</h3><p>«مشاوره‌های کاویان به من یاد داد چطور هوشمندانه درس بخونم.»</p></div>
+        <div class="student"><h3>محمد حسینی</h3><p>«پکیج‌های آموزشی کاویان مسیر موفقیتم رو روشن کرد.»</p></div>
+        <div class="student"><h3>زهرا رضایی</h3><p>«تیم کاویان مثل خانواده بود، هر لحظه کنارم بود.»</p></div>
+        <div class="student"><h3>امیرحسین کریمی</h3><p>«فنون تست‌زنی کاویان مثل جادو عمل کرد!»</p></div>
+        <div class="student"><h3>رضا شریفی</h3><p>«با پشتیبانی ۲۴ ساعته کاویان، هیچوقت تنها نبودم.»</p></div>
+        <div class="student"><h3>آرش رضایی</h3><p>«برنامه شخصی‌سازی‌شده کاویان من رو از رتبه ۳۰۰۰ به زیر ۱۰۰ رسوند!»</p></div>
+        <div class="student"><h3>مهسا کریمی</h3><p>«جلسات انگیزشی کاویان اراده آهنین تو من ساخت!»</p></div>
+        <div class="student"><h3>پویا حسنی</h3><p>«تحلیل عملکرد کاویان نقاط ضعفم رو تبدیل به قدرت کرد.»</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- کسب درآمد -->
+  <section id="income" class="section">
+    <div class="container">
+      <h2>کسب درآمد با دعوت از دوستان</h2>
+      <div class="income-content">
+        <p>دوست داری <strong>با معرفی کاویان، درآمد داشته باشی؟</strong> فقط کافیه یکی از دوستانت رو دعوت کنی و وقتی ثبت‌نام کرد، <strong>۲۵٪ از مبلغ پکیجش</strong> مستقیم به حسابت واریز بشه!</p>
+        <div class="highlight-box">هر دانش‌آموز = <strong>۲۵٪ درآمد</strong> برای تو!</div>
+        <p><strong>مثال:</strong> دوستت پکیج ۲ میلیون تومانی بگیره → <strong>۵۰۰,۰۰۰ تومان برای تو!</strong><br>بدون سرمایه، بدون ریسک — فقط با یک پیام!</p>
+        <div class="income-actions" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:40px;">
+          <a href="https://wa.me/989164145435?text=سلام%2C%20می%E2%80%8Cخوام%20همکاری%20کنم%20و%20کد%20دعوت%20بگیرم%20(%D8%AF%D8%B1%D8%A2%D9%85%D8%AF%2025%25)" target="_blank" class="btn" style="background:#25d366;color:#fff;flex:1;min-width:280px;max-width:320px;">
+            واتساپ (کد دعوت بگیر)
+          </a>
+          <a href="https://t.me/+989164145435" target="_blank" class="btn" style="background:#229ed9;color:#fff;flex:1;min-width:280px;max-width:320px;">
+            تلگرام (شروع همکاری)
+          </a>
+          <a href="tel:09164145435" class="btn btn-call" style="flex:1;min-width:280px;max-width:320px;">
+            تماس فوری (درآمد ۲۵٪)
+          </a>
+        </div>
+        <p style="margin-top:30px;font-size:17px;color:#166534;text-align:center;">
+          کد دعوت اختصاصی شما در کمتر از <strong>۵ دقیقه</strong> ارسال میشه!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ثبت نام و تماس -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>ثبت نام و تماس با تیم کاویان</h2>
+      <p>برای ثبت‌نام در پکیج‌های آموزشی یا مشاوره رایگان، فرم زیر را پر کنید:</p>
+      <form id="contactForm" class="contact-form">
+        <label for="name" class="required">نام و نام خانوادگی</label>
+        <input type="text" id="name" placeholder="نام و نام خانوادگی (اجباری)" required>
+        <label for="location">محل سکونت</label>
+        <input type="text" id="location" placeholder="مثلاً: تهران، خیابان آزادی">
+        <label for="major">رشته تحصیلی</label>
+        <select id="major">
+          <option value="">انتخاب کنید (اختیاری)</option>
+          <option value="ریاضی">ریاضی و فیزیک</option>
+          <option value="تجربی">علوم تجربی</option>
+          <option value="انسانی">علوم انسانی</option>
+          <option value="هنر">هنر</option>
+          <option value="فنی">فنی و حرفه‌ای</option>
+          <option value="سایر">سایر</option>
+        </select>
+        <label for="grade">سال تحصیلی</label>
+        <select id="grade">
+          <option value="">انتخاب کنید (اختیاری)</option>
+          <option value="دهم">دهم</option><option value="یازدهم">یازدهم</option><option value="دوازدهم">دوازدهم</option>
+        </select>
+        <label for="referral">کد معرف (اختیاری)</label>
+        <input type="text" id="referral" placeholder="اگر معرف دارید، کد را وارد کنید">
+        <label for="phone">شماره تماس</label>
+        <input type="tel" id="phone" placeholder="مثلاً ۰۹۱۶۴۱۴۵۴۳۵" required>
+        <button type="submit">ارسال فرم ثبت‌نام</button>
+      </form>
+      <div style="text-align:center;margin:35px 0;font-size:20px;color:#b91c1c;font-weight:700">
+        09164145435
+      </div>
+      <div class="btn-group">
+        <a href="tel:09164145435" class="btn btn-call">تماس فوری</a>
+        <a href="https://wa.me/989164145435?text=سلام%20موسسه%20کاویان" target="_blank" class="btn btn-whatsapp">واتساپ بزن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© ۱۴۰۴ موسسه مشاوره تحصیلی کاویان | تمامی حقوق محفوظ است.</p>
+    <p>تماس: 09164145435</p>
+    <p class="management">با مدیریت نوروزی</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    function scrollToContact(){
+      document.querySelector('#contact .contact-form').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+
+    // --- منوی کشویی مشاوران ---
+    const dropdown = document.querySelector('.consultants-dropdown');
+    const toggleBtn = dropdown.querySelector('.dropdown-toggle');
+    toggleBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      dropdown.classList.toggle('active');
+      const isOpen = dropdown.classList.contains('active');
+      this.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', function(e) {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    if (window.innerWidth > 768) {
+      dropdown.addEventListener('mouseenter', () => {
+        dropdown.classList.add('active');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      });
+      dropdown.addEventListener('mouseleave', () => {
+        dropdown.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    // --- منوی کشویی هوشمند با آیکون چشمک‌زن ---
+    const menuToggle = document.getElementById('menuToggle');
+    const menuPanel = document.getElementById('menuPanel');
+    const closePanel = document.getElementById('closePanel');
+
+    menuToggle.addEventListener('click', () => {
+      menuPanel.classList.toggle('open');
+    });
+
+    closePanel.addEventListener('click', () => {
+      menuPanel.classList.remove('open');
+    });
+
+    // تب‌ها
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // بستن با کلیک بیرون
+    document.addEventListener('click', (e) => {
+      if (!menuPanel.contains(e.target) && !menuToggle.contains(e.target) && menuPanel.classList.contains('open')) {
+        menuPanel.classList.remove('open');
+      }
+    });
+
+    // فرم تماس → واتساپ
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const location = this.location.value.trim() || 'مشخص نشده';
+      const major = this.major.value || 'مشخص نشده';
+      const grade = this.grade.value || 'مشخص نشده';
+      const referral = this.referral.value.trim() || 'ندارد';
+      const phone = this.phone.value.trim();
+      if (!name || !phone) { alert('نام و نام خانوادگی و شماره تماس الزامی است.'); return; }
+      const text = `*فرم ثبت‌نام جدید - موسسه کاویان*\n\n` +
+                   `نام و نام خانوادگی: ${name}\n` +
+                   `محل سکونت: ${location}\n` +
+                   `رشته تحصیلی: ${major}\n` +
+                   `سال تحصیلی: ${grade}\n` +
+                   `کد معرف: ${referral}\n` +
+                   `شماره تماس: ${phone}\n\n` +
+                   `_از فرم سایت_`;
+      window.open(`https://wa.me/989164145435?text=${encodeURIComponent(text)}`, '_blank');
+      alert('فرم ثبت‌نام شما ارسال شد! تیم کاویان در ۵ دقیقه با شما تماس می‌گیرد.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
